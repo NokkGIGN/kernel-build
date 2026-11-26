@@ -58,6 +58,11 @@ jobs:
           ${{ github.workspace }}/project/clang
           
         key: toolchain-${{ runner.os }}-clang
+    - name: Install ccache explicitly
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ccache
+
     - name: Set up ccache
       run: |
           mkdir -p ~/.cache
@@ -125,5 +130,3 @@ jobs:
           Config: ${{ github.event.inputs.KERNEL_DEFCONFIG }}
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-       
