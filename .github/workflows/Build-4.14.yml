@@ -39,7 +39,7 @@ jobs:
 
       uses: awalsh128/cache-apt-pkgs-action@latest
       with:
-          packages: build-essential bc bison flex libssl-dev libncurses-dev libelf-dev git curl unzip gcc g++ ccache make python3
+          packages: build-essential bc bison flex libssl-dev libncurses-dev libelf-dev git curl unzip gcc g++ ccache make python3 libxml2 libxml2-dev
           execute_install_scripts: false
     - name: Cache kernel
       id: cache_kernel
@@ -125,3 +125,5 @@ jobs:
           Config: ${{ github.event.inputs.KERNEL_DEFCONFIG }}
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+        Fix libxml2
