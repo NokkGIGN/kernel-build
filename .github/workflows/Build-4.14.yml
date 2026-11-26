@@ -83,6 +83,9 @@ jobs:
         CLANG_URL=$(curl -Ls https://raw.githubusercontent.com/ZyCromerZ/Clang/main/Clang-main-link.txt)
         aria2c $CLANG_URL &> /dev/null
         tar -C $GITHUB_WORKSPACE/project/clang/ -zxf ${CLANG_URL##*/}
+        sudo apt-get install -y libxml2
+        cp /usr/lib/x86_64-linux-gnu/libxml2.so.2 $GITHUB_WORKSPACE/project/clang/bin/ || true
+        cp /usr/lib/x86_64-linux-gnu/libxml2.so.2 $GITHUB_WORKSPACE/project/clang/lib64/ || true
 
     - name: Prepare Kernel
       if: steps.cache_kernel.outputs.cache-hit != 'true'
@@ -95,11 +98,6 @@ jobs:
        cd $GITHUB_WORKSPACE/project/linux
        curl -LSs "https://raw.githubusercontent.com/NCLnclNCL/KernelSU/susfs-main/kernel/setup.sh" | bash -s susfs-main
        
-    - name: Fix libxml2 symlink
-      run: |
-        sudo ln -s /usr/lib/x86_64-linux-gnu/libxml2.so.2 /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.13 || true
-        sudo ldconfig
-
     - name: Building Kernel
       run: |
         cd $GITHUB_WORKSPACE/project/linux
