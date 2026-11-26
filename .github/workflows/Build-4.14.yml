@@ -1,4 +1,3 @@
-
 name: Kernel Build 4.14 - v2
 on:
   workflow_dispatch:
@@ -6,11 +5,11 @@ on:
       KERNEL_REPO:
         description: 'KERNEL_REPO'
         required: true
-        default: 'https://github.com/NCLnclNCL/android_kernel_xiaomi_rosemary'
+        default: 'https://github.com/NokkGIGN/android_kernel_xiaomi_evolution_original'
       KERNEL_BRANCH:
         description: 'KERNEL_BRANCH'
         required: true
-        default: 'rosemary-13'
+        default: 'Miui-v2'
       KERNEL_DEFCONFIG:
         description: 'KERNEL_DEFCONFIG'
         required: true
