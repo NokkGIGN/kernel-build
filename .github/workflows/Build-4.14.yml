@@ -22,7 +22,7 @@ on:
 jobs:
   build:
     if: github.event.repository.owner.id == github.event.sender.id
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: version
     permissions:
       contents: write
@@ -83,9 +83,6 @@ jobs:
         CLANG_URL=$(curl -Ls https://raw.githubusercontent.com/ZyCromerZ/Clang/main/Clang-main-link.txt)
         aria2c $CLANG_URL &> /dev/null
         tar -C $GITHUB_WORKSPACE/project/clang/ -zxf ${CLANG_URL##*/}
-        sudo apt-get install -y libxml2
-        cp /usr/lib/x86_64-linux-gnu/libxml2.so.2 $GITHUB_WORKSPACE/project/clang/bin/ || true
-        cp /usr/lib/x86_64-linux-gnu/libxml2.so.2 $GITHUB_WORKSPACE/project/clang/lib64/ || true
 
     - name: Prepare Kernel
       if: steps.cache_kernel.outputs.cache-hit != 'true'
