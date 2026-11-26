@@ -94,6 +94,12 @@ jobs:
       run: | 
        cd $GITHUB_WORKSPACE/project/linux
        curl -LSs "https://raw.githubusercontent.com/NCLnclNCL/KernelSU/susfs-main/kernel/setup.sh" | bash -s susfs-main
+       
+    - name: Fix libxml2 symlink
+      run: |
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libxml2.so.2 /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.13 || true
+        sudo ldconfig
+
     - name: Building Kernel
       run: |
         cd $GITHUB_WORKSPACE/project/linux
